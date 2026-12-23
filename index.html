@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Books</title>
+<meta name="description" content="Classic books in short parts, with Simple English under every paragraph.">
+<meta name="theme-color" content="#1f2a44">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script>
+  if (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.setAttribute("data-theme", "dark");
+</script>
+</head>
+<body>
+<main>
+  <h1>My Books</h1>
+  <p class="sub">Short parts, with Simple English under every paragraph.</p>
+
+  <!-- data-key is the name the book's app.js uses to save progress; data-parts is its number of parts. -->
+  <a class="card book" href="the-bet/" data-key="chekhovBet.v1" data-parts="6">
+    <b>The Bet</b>
+    <p class="tip">Anton Chekhov · 6 parts</p>
+    <p>A banker and a young lawyer make a strange bet: fifteen years alone in one room, for two million.</p>
+  </a>
+  <a class="card book" href="ivan-ilyich/" data-key="ivanIlyich.v1" data-parts="55">
+    <b>The Death of Ivan Ilyich</b>
+    <p class="tip">Leo Tolstoy · 55 parts</p>
+    <p>A successful judge becomes very ill, and asks himself if he has lived the right way.</p>
+  </a>
+  <a class="card book" href="white-nights/" data-key="whiteNights.v1" data-parts="47">
+    <b>White Nights</b>
+    <p class="tip">Fyodor Dostoevsky · 47 parts</p>
+    <p>A lonely dreamer meets a young woman on a bridge in St. Petersburg.</p>
+  </a>
+
+  <footer>English translations by Constance Garnett (public domain). Your progress is saved only on this device.</footer>
+</main>
+<script>
+  function showProgress() {
+    document.querySelectorAll(".book").forEach(function (el) {
+      var total = +el.dataset.parts, done = 0;
+      try { done = Object.keys(JSON.parse(localStorage.getItem(el.dataset.key) || "{}").done || {}).length; } catch (e) {}
+      var old = el.querySelector(".progress"); if (old) old.remove();
+      if (!done) return;
+      var box = document.createElement("div"); box.className = "progress";
+      box.innerHTML = '<div class="bar"><i style="width:' + Math.round(done / total * 100) + '%"></i></div>';
+      var t = document.createElement("div");
+      t.className = done >= total ? "done-msg" : "tip";
+      t.textContent = done >= total ? "✓ Finished" : done + " of " + total + " parts read";
+      box.appendChild(t); el.appendChild(box);
+    });
+  }
+  // pageshow also runs when you come back with the Back button
+  window.addEventListener("pageshow", showProgress);
+  if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(function () {});
+</script>
+</body>
+</html>
