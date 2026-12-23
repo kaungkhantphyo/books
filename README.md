@@ -2,11 +2,12 @@
 
 Classic books in short parts, with Simple English under every paragraph, word help, highlights and questions.
 
+- [The Dream of a Ridiculous Man](ridiculous-man/), Fyodor Dostoevsky
 - [The Bet](the-bet/), Anton Chekhov
 - [The Death of Ivan Ilyich](ivan-ilyich/), Leo Tolstoy
 - [White Nights](white-nights/), Fyodor Dostoevsky
 
-All three use Constance Garnett's English translations, which are in the public domain.
+All of them use Constance Garnett's English translations, which are in the public domain.
 
 ## Files
 

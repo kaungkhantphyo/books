@@ -1,6 +1,6 @@
 // One offline cache for the whole site. To add a book, add its folder name to BOOKS.
-var CACHE = "books-v1";
-var BOOKS = ["white-nights", "ivan-ilyich", "the-bet"];
+var CACHE = "books-v2";
+var BOOKS = ["white-nights", "ivan-ilyich", "the-bet", "ridiculous-man"];
 var FILES = ["./", "style.css", "icon.svg", "manifest.webmanifest"];
 BOOKS.forEach(function (b) { FILES.push(b + "/", b + "/app.js", b + "/data.js"); });
 
